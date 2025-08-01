@@ -1,0 +1,243 @@
+/* RESET + GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f4f4f4;
+  color: #333;
+  transition: all 0.3s ease;
+  min-height: 100vh;
+}
+
+body.dark {
+  background-color: #111;
+  color: #eee;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #008cba;
+  color: white;
+  z-index: 10;
+  position: relative;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+
+nav ul li {
+  display: inline;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* BACKGROUNDS */
+.background {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #8ec5fc, #e0c3fc);
+  z-index: -1;
+  animation: gradientBG 15s ease infinite;
+  background-size: 400% 400%;
+}
+
+.planner-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+  z-index: -1;
+  background-size: cover;
+  opacity: 0.8;
+}
+
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* FULLSCREEN CENTER */
+.fullscreen {
+  height: calc(100vh - 60px);
+  padding: 2rem;
+}
+
+.center {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* HOME PAGE */
+.welcome h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.welcome .quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #333;
+  max-width: 500px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  margin-top: 20px;
+  background: #008cba;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.features {
+  text-align: center;
+  padding: 3rem 2rem;
+  background-color: #fff;
+  color: #333;
+}
+
+body.dark .features {
+  background-color: #222;
+  color: #eee;
+}
+
+.features h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.card {
+  background: #f0f0f0;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  width: 280px;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+body.dark .card {
+  background: #333;
+  color: #eee;
+}
+
+/* PLANNER PAGE */
+.container {
+  max-width: 700px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+}
+
+body.dark .container {
+  background: #222;
+}
+
+.task-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input input[type="text"],
+.task-input input[type="date"],
+.task-input input[type="time"] {
+  padding: 10px;
+  flex: 1;
+  min-width: 150px;
+}
+
+.task-input label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.task-input button {
+  padding: 10px 15px;
+  background-color: #007acc;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* TASK LIST STYLING */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card-list li {
+  padding: 15px;
+  background: #e0f7fa;
+  border-left: 5px solid #00796b;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-list li.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+button.delete {
+  background: red;
+  color: white;
+  border: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+body.dark .card-list li {
+  background-color: #333;
+  border-color: #00cba9;
+}
